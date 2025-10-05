@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العناصر البصرية وأنواعها - Ahmed Tawheed</title>
+    
+    <!-- External Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #f43f5e;
+            --accent: #8b5cf6;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.03);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+        }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            background-color: #e0e7ff;
+            transform: translateX(-5px);
+        }
+        
+        .quiz-option.correct {
+            background-color: #dcfce7;
+            border-color: var(--success);
+        }
+        
+        .quiz-option.incorrect {
+            background-color: #fee2e2;
+            border-color: var(--secondary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .interactive-example {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .interactive-example:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .design-principle-card {
+            border-left: 4px solid var(--primary);
+        }
+        
+        .ui-example {
+            transition: all 0.3s ease;
+        }
+        
+        .ui-example:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            right: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .floating-button {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-button:hover {
+            transform: scale(1.1);
+        }
+        
+        .mobile-menu {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+            
+            .desktop-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center text-white font-bold text-xl">
+                        S
+                    </div>
+                    <h1 class="text-xl font-bold mr-3">Ahmed Tawheed</h1>
+                </div>
+                
+                <nav class="desktop-menu">
+                    <ul class="flex space-x-8 space-x-reverse">
+                        <li><a href="#intro" class="nav-link text-gray-700 hover:text-indigo-600">المقدمة</a></li>
+                        <li><a href="#types" class="nav-link text-gray-700 hover:text-indigo-600">أنواع العناصر</a></li>
+                        <li><a href="#raster-vector" class="nav-link text-gray-700 hover:text-indigo-600">ريسترايز/فيكتور</a></li>
+                        <li><a href="#animation" class="nav-link text-gray-700 hover:text-indigo-600">الأنيميشن</a></li>
+                        <li><a href="#ui-ux" class="nav-link text-gray-700 hover:text-indigo-600">UI/UX</a></li>
+                        <li><a href="#quiz" class="nav-link text-gray-700 hover:text-indigo-600">اختبار</a></li>
+                    </ul>
+                </nav>
+                
+                <button class="mobile-menu text-gray-700 focus:outline-none" id="mobile-menu-button">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu hidden bg-white py-4 px-4 shadow-lg" id="mobile-menu">
+            <ul class="space-y-3">
+                <li><a href="#intro" class="block text-gray-700 hover:text-indigo-600 py-2">المقدمة</a></li>
+                <li><a href="#types" class="block text-gray-700 hover:text-indigo-600 py-2">أنواع العناصر</a></li>
+                <li><a href="#raster-vector" class="block text-gray-700 hover:text-indigo-600 py-2">ريسترايز/فيكتور</a></li>
+                <li><a href="#animation" class="block text-gray-700 hover:text-indigo-600 py-2">الأنيميشن</a></li>
+                <li><a href="#ui-ux" class="block text-gray-700 hover:text-indigo-600 py-2">UI/UX</a></li>
+                <li><a href="#quiz" class="block text-gray-700 hover:text-indigo-600 py-2">اختبار</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white section-padding">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">العناصر البصرية وأنواعها</h1>
+                    <p class="text-xl mb-6">شرح تفصيلي للعناصر البصرية وأنواعها مع أمثلة تطبيقية في مجال UI/UX</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#types" class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition">
+                            ابدأ التعلم
+                        </a>
+                        <a href="#quiz" class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-medium hover:bg-white hover:text-indigo-600 transition">
+                            اختبر معلوماتك
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center" data-aos="fade-left">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-white bg-opacity-20 flex items-center justify-center">
+                            <i class="fas fa-image text-8xl"></i>
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-16 h-16 rounded-full bg-yellow-400 flex items-center justify-center animate-bounce">
+                            <i class="fas fa-video text-2xl text-white"></i>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 w-16 h-16 rounded-full bg-pink-500 flex items-center justify-center animate-bounce" style="animation-delay: 0.5s">
+                            <i class="fas fa-shapes text-2xl text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="intro" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">مقدمة سريعة</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+            </div>
+            
+            <div class="max-w-3xl mx-auto bg-indigo-50 rounded-xl p-8 card-shadow" data-aos="fade-up">
+                <p class="text-lg mb-4">العناصر البصرية (Visual Elements) هي كل حاجة فيها شكل أو صورة أو حركة بنستعملها في التصميم عشان نوصل فكرة أو إحساس للمستخدم. يعني مش بس "صور"، لأ — بتشمل فيديوهات، أيقونات، أنيميشن، أشكال هندسية، وفيكتور، ريسترايز... إلخ.</p>
+                <p class="text-lg">في الشرح الجاي هنتكلم تفصيل الممل وبأسلوب بسيط وواضح، وبنعمل أمثلة توضيحية 5 درجات، ودور العناصر دي في مجال UI/UX وكمان 10 أسئلة اختيار من متعدد للإختبار.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types of Visual Elements Section -->
+    <section id="types" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">أنواع العناصر البصرية</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">بشكل مبسط</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-image text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">الصور (Images)</h3>
+                    <p class="text-gray-600">فوتوغرافيا، لقطات شاشة، صور منتجات</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-video text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">الفيديوهات (Videos)</h3>
+                    <p class="text-gray-600">شروحات قصيرة، خلفيات متحركة، فيديو ترحيبي</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-magic text-pink-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">الأنيميشن (Animation)</h3>
+                    <p class="text-gray-600">حركات صغيرة في الواجهة، انتقالات بين شاشات</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-shapes text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">أشكال هندسية (Shapes)</h3>
+                    <p class="text-gray-600">مربعات، دوائر، خطوط، أنماط خلفية</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-icons text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">الأيقونات/الرموز (Icons)</h3>
+                    <p class="text-gray-600">تمثيل مختصر لأفعال أو مفاهيم (قائمة، بحث، مشاركة)</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-vector-square text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">الفيكتور (Vector)</h3>
+                    <p class="text-gray-600">رسومات قابلة للتكبير بدون فقدان جودة (مثلاً شعار الشركة بصيغة SVG)</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale md:col-span-2 lg:col-span-1" data-aos="fade-up" data-aos-delay="700">
+                    <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-th text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">الريسترايز (Raster)</h3>
+                    <p class="text-gray-600">صور مكونة من بيكسلات (JPEG, PNG, GIF)</p>
+                    <div class="mt-3 bg-yellow-50 p-3 rounded-lg border-r-4 border-yellow-500">
+                        <p class="text-sm">باللهجة: الصورة الريسترايز لو كبّرتها جامد هتبوّض، أما الفيكتور هاتقدر تكبره على الحيطة ويبقى نظيف.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Raster vs Vector Section -->
+    <section id="raster-vector" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">الريسترايز مقابل الفيكتور</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">شرح عملي</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl card-shadow" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-4 text-indigo-700">Raster (ريسترايز)</h3>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 ml-2"></i>
+                            <span>مبنية على بيكسلات (pixel grid)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 ml-2"></i>
+                            <span>أمثلة: JPEG، PNG، GIF</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 ml-2"></i>
+                            <span>مزايا: ممتازة للصور الواقعية (فوتو). تفاصيل لونية كثيرة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times-circle text-red-500 mt-1 ml-2"></i>
+                            <span>عيوب: لما تكبرها بتبوّض (بيكسلات تظهر)، حجم ملف كبير في بعض الحالات</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <div class="flex items-center mb-3">
+                            <div class="w-16 h-16 bg-gray-300 rounded mr-3"></div>
+                            <div>
+                                <p class="font-medium">مثال: صورة فوتوغرافية</p>
+                                <p class="text-sm text-gray-600">JPEG أو PNG</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600">الصورة الفوتوغرافية تستخدم صيغة ريسترايز لأنها تحتوي على تفاصيل لونية معقدة</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl card-shadow" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-700">Vector (فيكتور)</h3>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 ml-2"></i>
+                            <span>مبنية على معادلات رياضية (نقاط، منحنيات)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 ml-2"></i>
+                            <span>أمثلة: SVG، EPS، AI</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 ml-2"></i>
+                            <span>مزايا: قابلة للتكبير بلا خسارة، حجم ملف غالبًا أصغر لعناصر خطية وشعارات</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times-circle text-red-500 mt-1 ml-2"></i>
+                            <span>عيوب: مش مناسبة للصور الفوتوغرافية المعقدة (لو عملتها فيكتور هتكون ثقيلة ومش واقعية)</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <div class="flex items-center mb-3">
+                            <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                                لوجو
+                            </div>
+                            <div>
+                                <p class="font-medium">مثال: شعار أو أيقونة</p>
+                                <p class="text-sm text-gray-600">SVG</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600">الشعارات والأيقونات تستخدم صيغة فيكتور لأنها تحتاج للتكبير بدون فقدان الجودة</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-yellow-50 p-6 rounded-xl card-shadow" data-aos="fade-up">
+                <h3 class="text-xl font-bold mb-3 text-center">نصيحة بسيطة</h3>
+                <div class="bg-white p-5 rounded-lg border-r-4 border-yellow-500">
+                    <p class="text-lg text-center">"لو لوجو ولا آيقونة — استعمل فيكتور. لو فوتو — استعمل ريسترايز."</p>
+                    <p class="text-center mt-3">لو عايز خلفية فوتو مع لوجو صريح، خلي الفوتو JPEG أو WEBP واللوجو SVG فوقه.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- File Extensions Section -->
+    <section class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">امتدادات الملفات الشائعة</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">مقارنة سريعة</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl card-shadow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-3">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center ml-3">
+                            <span class="text-blue-600 font-bold">JPG</span>
+                        </div>
+                        <h3 class="text-xl font-bold">JPEG / JPG</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">ممتاز للصور الفوتوغرافية. ضغط خسائري (lossy) يعني يخسّر شوية تفاصيل مقابل تقليل الحجم.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-camera ml-2"></i>
+                        <span>صور فوتوغرافية</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-3">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center ml-3">
+                            <span class="text-green-600 font-bold">PNG</span>
+                        </div>
+                        <h3 class="text-xl font-bold">PNG</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">يدعم الشفافية (transparent) ومناسب لصور بحدود واضحة أو أيقونات ملونة. حجم أكبر من JPG عادة.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-icons ml-2"></i>
+                        <span>أيقونات، شعاف</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-3">
+                        <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center ml-3">
+                            <span class="text-purple-600 font-bold">GIF</span>
+                        </div>
+                        <h3 class="text-xl font-bold">GIF</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">يدعم أنيميشن بسيط ولون محدود (256 لون). مش ممتاز للصور المعقدة.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-film ml-2"></i>
+                        <span>أنيميشن بسيط</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center mb-3">
+                        <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center ml-3">
+                            <span class="text-red-600 font-bold">WEBP</span>
+                        </div>
+                        <h3 class="text-xl font-bold">WEBP</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">حديث شوية، جودة ممتازة وحجم أقل (يدعم lossless & lossy & alpha).</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-globe ml-2"></i>
+                        <span>للويب</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow" data-aos="fade-up" data-aos-delay="500">
+                    <div class="flex items-center mb-3">
+                        <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center ml-3">
+                            <span class="text-yellow-600 font-bold">SVG</span>
+                        </div>
+                        <h3 class="text-xl font-bold">SVG</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">فيكتور، مناسب للويب، قابل للتعديل بالـ CSS وJS.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-vector-square ml-2"></i>
+                        <span>رسومات متجهة</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow" data-aos="fade-up" data-aos-delay="600">
+                    <div class="flex items-center mb-3">
+                        <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center ml-3">
+                            <span class="text-indigo-600 font-bold">MP4</span>
+                        </div>
+                        <h3 class="text-xl font-bold">MP4 / WEBM</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">فيديوهات. MP4 شائع، WEBM أخف للويب أحيانًا.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-video ml-2"></i>
+                        <span>فيديو</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-white rounded-xl card-shadow p-8" data-aos="fade-up">
+                <h3 class="text-xl font-bold mb-4 text-center">مقارنة عامة</h3>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <p class="text-center">لو للويب — حاول تستعمل SVG للفيكتور، وWEBP/MP4 للميديا لو متاح.</p>
+                    <p class="text-center mt-2">لو للطباعة — استخدم TIFF أو EPS للفيكتور والـ CMYK عند الطباعة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animation Section -->
+    <section id="animation" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">شرح الأنيميشن</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">أنواع وطرق الاستخدام</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto bg-indigo-50 rounded-xl p-8 card-shadow mb-12" data-aos="fade-up">
+                <p class="text-lg mb-4">الأنيميشن مش بس "حركات" جميلة — ده أداة تواصُل قوية:</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-gray-50 p-8 rounded-xl card-shadow" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6 text-indigo-700">أنواع الأنيميشن</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Micro-interactions (حركات صغيرة)</h4>
+                            <p class="text-gray-600">زر يتحول، أيقونة تحمل، checked animation.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Transition animations (انتقالات)</h4>
+                            <p class="text-gray-600">لما تنقل المستخدم من شاشة لشاشة بشكل سلس.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Progress animations (مؤشرات تقدم)</h4>
+                            <p class="text-gray-600">بار تحميل متحرك، spinner.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Illustrative animation (أنيميشن توضيحي)</h4>
+                            <p class="text-gray-600">لشرح فكرة أو سير عمل (مثلاً دورة استخدام خدمة).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl card-shadow" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-6 text-purple-700">طرق التنفيذ</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">CSS animations/transitions</h4>
+                            <p class="text-gray-600">للويب، كويسة للحركات البسيطة.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">SVG animations</h4>
+                            <p class="text-gray-600">للفيكتور، متحكم فيها بدقة.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Lottie (Json animation)</h4>
+                            <p class="text-gray-600">تصدير من After Effects عبر Bodymovin واستخدامه في الموبايل والويب بخفة.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">GIF/MP4</h4>
+                            <p class="text-gray-600">للأنيميشن المعقدة ولكن حجم الملف أكبر وغالبًا أقل تفاعل.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl card-shadow p-8" data-aos="fade-up">
+                <h3 class="text-2xl font-bold mb-6 text-center">قواعد ذهبية</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-yellow-50 p-6 rounded-lg border-r-4 border-yellow-500">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-yellow-500 flex items-center justify-center text-white font-bold ml-3">1</div>
+                            <div>
+                                <h4 class="font-bold mb-2">خفف الحركة</h4>
+                                <p>مش كل حاجة لازم تتحرك.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-lg border-r-4 border-green-500">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-bold ml-3">2</div>
+                            <div>
+                                <h4 class="font-bold mb-2">خلي الحركة وظيفية</h4>
+                                <p>توضح تغيير حالة أو اتجاه.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-6 rounded-lg border-r-4 border-blue-500">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold ml-3">3</div>
+                            <div>
+                                <h4 class="font-bold mb-2">خليك ثابت في توقيت الحركات</h4>
+                                <p>نفس نوع easing لبنود متقاربة.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-red-50 p-6 rounded-lg border-r-4 border-red-500">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center text-white font-bold ml-3">4</div>
+                            <div>
+                                <h4 class="font-bold mb-2">لا تأخر الأداء</h4>
+                                <p>الأنيميشن اللي بتهز الأداء مش مقبولة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Controlling Elements Section -->
+    <section class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">التحكم في العناصر</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">خصائص وإجراءات شائعة</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="bg-white p-6 rounded-xl card-shadow text-center hover-scale" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-expand-arrows-alt text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">الحجم</h3>
+                    <p class="text-sm text-gray-600">Size / Scale</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow text-center hover-scale" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-crop text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">قص</h3>
+                    <p class="text-sm text-gray-600">Crop</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow text-center hover-scale" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-copy text-pink-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">نسخ</h3>
+                    <p class="text-sm text-gray-600">Copy</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow text-center hover-scale" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-sync-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">دوران</h3>
+                    <p class="text-sm text-gray-600">Rotate</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow text-center hover-scale" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-arrows-alt text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">تحريك</h3>
+                    <p class="text-sm text-gray-600">Move / Translate</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow text-center hover-scale" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-ruler-combined text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">الأبعاد</h3>
+                    <p class="text-sm text-gray-600">Dimensions</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow text-center hover-scale" data-aos="fade-up" data-aos-delay="700">
+                    <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-palette text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">الألوان</h3>
+                    <p class="text-sm text-gray-600">Color / Fill</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow text-center hover-scale" data-aos="fade-up" data-aos-delay="800">
+                    <div class="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-cloud text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">الظل</h3>
+                    <p class="text-sm text-gray-600">Shadow</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow text-center hover-scale" data-aos="fade-up" data-aos-delay="900">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-border-style text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">الحواف</h3>
+                    <p class="text-sm text-gray-600">Border / Radius</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow text-center hover-scale" data-aos="fade-up" data-aos-delay="1000">
+                    <div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-adjust text-pink-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-1">الشفافية</h3>
+                    <p class="text-sm text-gray-600">Opacity</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-white rounded-xl card-shadow p-8" data-aos="fade-up">
+                <h3 class="text-2xl font-bold mb-6 text-center">تطبيق عملي سريع</h3>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <p class="mb-4">لو هتنقل صورة كخلفية وتحب تعمل عليها زر:</p>
+                    <ol class="space-y-2 list-decimal list-inside">
+                        <li>اعمل crop مناسب للـ focal point.</li>
+                        <li>استخدم overlay شفاف (مثل rgba(0,0,0,0.4)) لتحسين تباين النص.</li>
+                        <li>ضع لوجو بصيغة SVG عشان يفضل واضح بعد التكبير.</li>
+                        <li>اعمل subtle shadow لزر الإجراءات عشان يبان مرتفع.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">أهم المواقع المجانية والمدفوعة</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">لاختيار العناصر البصرية</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl card-shadow" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6 text-indigo-700">صور فوتو</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-bold mb-2">مجانية</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Unsplash</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Pexels</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Pixabay</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-bold mb-2">مدفوعة</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Shutterstock</span>
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Adobe Stock</span>
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Getty Images</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl card-shadow" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-6 text-purple-700">أيقونات</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-bold mb-2">مجانية</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">FontAwesome</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Ionicons</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Heroicons</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-bold mb-2">مدفوعة</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Iconfinder</span>
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Noun Project</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl card-shadow" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6 text-pink-700">فيكتور/شعارات/قوالب</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-bold mb-2">مجانية</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Freepik</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Vecteezy</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-bold mb-2">مدفوعة</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Adobe Stock</span>
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Envato Elements</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl card-shadow" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-700">أدوات تحرير</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-bold mb-2">مجانية</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Figma</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Canva</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">GIMP</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-bold mb-2">مدفوعة</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Photoshop</span>
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Illustrator</span>
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Sketch</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-yellow-50 rounded-xl p-8 card-shadow" data-aos="fade-up">
+                <h3 class="text-xl font-bold mb-4 text-center">نصيحة عملية</h3>
+                <div class="bg-white p-6 rounded-lg border-r-4 border-yellow-500">
+                    <p class="text-center">لو الشغل تجاري وخالص، خلي رخصتك واضحة — يعني مش كل صورة مجانية تصلح للاستخدام التجاري بدون attribution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI/UX Section -->
+    <section id="ui-ux" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">دور العناصر البصرية في مجال UI/UX</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">شرح بالتفصيل الممل</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto bg-white rounded-xl card-shadow p-8 mb-12" data-aos="fade-up">
+                <h3 class="text-2xl font-bold mb-6 text-center">لماذا العناصر البصرية مهمة؟</h3>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold ml-3 flex-shrink-0">1</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">التواصل السريع</h4>
+                            <p>العين بتفهم صورة أسرع من كلام. صورة أو أيقونة توضح وظيفة أفضل من نص طويل.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold ml-3 flex-shrink-0">2</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">التسلسل البصري (Visual Hierarchy)</h4>
+                            <p>العناصر البصرية بتساعد في توجيه عين المستخدم — مين يشوف أولًا؟ العنوان؟ الزر؟</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center text-pink-600 font-bold ml-3 flex-shrink-0">3</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">القابلية للاكتشاف (Discoverability)</h4>
+                            <p>أيقونات واضحة و contrast كويس بتخلي الأزرار والوظائف سهلة الاكتشاف.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold ml-3 flex-shrink-0">4</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">الاستجابة العاطفية</h4>
+                            <p>الألوان، الصور، والأنيميشن بيخلقوا إحساس — موثوقية، مرح، جدية، الخ.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold ml-3 flex-shrink-0">5</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">التفاعل والتغذية الراجعة (Feedback)</h4>
+                            <p>أنيميشن صغير لما المستخدم يضغط على زر بيأكد إن الفعل اتنفّذ.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600 font-bold ml-3 flex-shrink-0">6</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">الهوية المؤسسية (Branding)</h4>
+                            <p>الفوتو والألوان والأنماط البصرية بتبني شخصية المنتج.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl card-shadow p-8" data-aos="fade-up">
+                <h3 class="text-2xl font-bold mb-6 text-center">كيف نستخدم العناصر البصرية بطريقة UX-friendly؟</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-indigo-50 p-6 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3 text-indigo-700">التواصل أولًا</h4>
+                        <p class="mb-3">كل عنصر لازم يكون له سبب وجود. اسأل: هل العنصر ده بيساعد المستخدم؟</p>
+                        <div class="bg-white p-4 rounded border border-indigo-200">
+                            <p class="text-sm">مثال: أيقونة واضحة أفضل من نص طويل لشرح وظيفة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-6 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3 text-purple-700">الأولوية للسرعة</h4>
+                        <p class="mb-3">خفّض حجم الصور لمواقع الويب، واستعمل lazy loading.</p>
+                        <div class="bg-white p-4 rounded border border-purple-200">
+                            <p class="text-sm">مثال: استخدام صيغ WEBP بدلاً من JPEG للحفاظ على الجودة مع تقليل الحجم</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-pink-50 p-6 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3 text-pink-700">التباين والوصولية</h4>
+                        <p class="mb-3">تأكد إن النص واضح فوق الصور، واستخدم alt text وaria labels.</p>
+                        <div class="bg-white p-4 rounded border border-pink-200">
+                            <p class="text-sm">مثال: تباين لوني كافٍ بين النص والخلفية لضمان القراءة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3 text-blue-700">اتساق الأسلوب</h4>
+                        <p class="mb-3">نفس نمط الأيقونات، نفس وزن الظلال ونفس radius للحواف عبر المنتج.</p>
+                        <div class="bg-white p-4 rounded border border-blue-200">
+                            <p class="text-sm">مثال: استخدام نفس مجموعة الأيقونات في جميع أنحاء التطبيق</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-lg md:col-span-2">
+                        <h4 class="font-bold text-lg mb-3 text-green-700">استخدم الأنيميشن بحكمة</h4>
+                        <p class="mb-3">مش كل حاجة تتحرك. استخدمه لل feedback وتنبيه المستخدم فقط.</p>
+                        <div class="bg-white p-4 rounded border border-green-200">
+                            <p class="text-sm">مثال: حركة بسيطة عند الضغط على زر لتأكيد تنفيذ الإجراء</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">اختبار العناصر البصرية</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">10 أسئلة اختيار من متعدد — للتأكد من الفهم</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto bg-white rounded-xl card-shadow p-8" data-aos="fade-up">
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium">السؤال <span id="current-question">1</span> من 10</span>
+                        <span class="text-sm font-medium">النتيجة: <span id="score">0</span>/10</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress" style="width: 10%"></div>
+                    </div>
+                </div>
+                
+                <div id="quiz-container">
+                    <!-- Question 1 -->
+                    <div class="question active" id="question-1">
+                        <h3 class="text-xl font-bold mb-6">أي صيغة من التالية هي صيغة فيكتور؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(1, 'A', false)">
+                                A) JPEG
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(1, 'B', false)">
+                                B) PNG
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(1, 'C', true)">
+                                C) SVG
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(1, 'D', false)">
+                                D) GIF
+                            </div>
+                        </div>
+                        <button class="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-1" onclick="nextQuestion()">السؤال التالي</button>
+                    </div>
+                    
+                    <!-- Question 2 -->
+                    <div class="question hidden" id="question-2">
+                        <h3 class="text-xl font-bold mb-6">أي من هذه الصيغ تدعم الشفافية (transparency)؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(2, 'A', false)">
+                                A) JPG
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(2, 'B', true)">
+                                B) PNG
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(2, 'C', false)">
+                                C) MP4
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(2, 'D', false)">
+                                D) EPS
+                            </div>
+                        </div>
+                        <button class="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-2" onclick="nextQuestion()">السؤال التالي</button>
+                    </div>
+                    
+                    <!-- Question 3 -->
+                    <div class="question hidden" id="question-3">
+                        <h3 class="text-xl font-bold mb-6">ما أفضل خيار لشعار موقع يحتاج إلى التكبير عند الطباعة؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(3, 'A', false)">
+                                A) JPEG
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(3, 'B', true)">
+                                B) SVG
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(3, 'C', false)">
+                                C) GIF
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(3, 'D', false)">
+                                D) WEBP
+                            </div>
+                        </div>
+                        <button class="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-3" onclick="nextQuestion()">السؤال التالي</button>
+                    </div>
+                    
+                    <!-- Question 4 -->
+                    <div class="question hidden" id="question-4">
+                        <h3 class="text-xl font-bold mb-6">أي أداة مناسبة لأنيميشن خفيف وقابل للاستخدام على الويب والموبايل؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(4, 'A', false)">
+                                A) GIF
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(4, 'B', true)">
+                                B) Lottie
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(4, 'C', false)">
+                                C) TIFF
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(4, 'D', false)">
+                                D) BMP
+                            </div>
+                        </div>
+                        <button class="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-4" onclick="nextQuestion()">السؤال التالي</button>
+                    </div>
+                    
+                    <!-- Question 5 -->
+                    <div class="question hidden" id="question-5">
+                        <h3 class="text-xl font-bold mb-6">ماذا يعني "lossy compression"؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(5, 'A', false)">
+                                A) ضغط من غير فقدان جودة نهائيًا
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(5, 'B', true)">
+                                B) ضغط بيقلل من جودة الصورة مقابل تقليل الحجم
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(5, 'C', false)">
+                                C) نوع من الفلاتر
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(5, 'D', false)">
+                                D) نوع من الفيكتور
+                            </div>
+                        </div>
+                        <button class="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-5" onclick="nextQuestion()">السؤال التالي</button>
+                    </div>
+                    
+                    <!-- Question 6 -->
+                    <div class="question hidden" id="question-6">
+                        <h3 class="text-xl font-bold mb-6">أي من هذه ليس طريقة تحكم في العناصر؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(6, 'A', false)">
+                                A) Crop
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(6, 'B', false)">
+                                B) Rotate
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(6, 'C', false)">
+                                C) Translate
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(6, 'D', true)">
+                                D) Compile
+                            </div>
+                        </div>
+                        <button class="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-6" onclick="nextQuestion()">السؤال التالي</button>
+                    </div>
+                    
+                    <!-- Question 7 -->
+                    <div class="question hidden" id="question-7">
+                        <h3 class="text-xl font-bold mb-6">أي موقع من التالية يقدم صورًا مجانية؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(7, 'A', false)">
+                                A) Getty Images
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(7, 'B', false)">
+                                B) Shutterstock
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(7, 'C', true)">
+                                C) Unsplash
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(7, 'D', false)">
+                                D) Adobe Stock
+                            </div>
+                        </div>
+                        <button class="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-7" onclick="nextQuestion()">السؤال التالي</button>
+                    </div>
+                    
+                    <!-- Question 8 -->
+                    <div class="question hidden" id="question-8">
+                        <h3 class="text-xl font-bold mb-6">لماذا نستخدم overlay شفاف فوق صورة خلفية؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(8, 'A', false)">
+                                A) عشان نكبر الصورة
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(8, 'B', true)">
+                                B) لتحسين تباين النص وجعله قابلًا للقراءة
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(8, 'C', false)">
+                                C) لتقليل جودة الصورة
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(8, 'D', false)">
+                                D) لتحويلها لفيكتور
+                            </div>
+                        </div>
+                        <button class="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-8" onclick="nextQuestion()">السؤال التالي</button>
+                    </div>
+                    
+                    <!-- Question 9 -->
+                    <div class="question hidden" id="question-9">
+                        <h3 class="text-xl font-bold mb-6">أي من هذه الممارسات مفيدة للوصولية (accessibility)؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(9, 'A', false)">
+                                A) عدم استخدام alt text
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(9, 'B', false)">
+                                B) استخدام ألوان بتباين منخفض
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(9, 'C', true)">
+                                C) استخدام aria-labels وalt text
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(9, 'D', false)">
+                                D) الاعتماد على الأيقونات فقط بدون تسميات
+                            </div>
+                        </div>
+                        <button class="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-9" onclick="nextQuestion()">السؤال التالي</button>
+                    </div>
+                    
+                    <!-- Question 10 -->
+                    <div class="question hidden" id="question-10">
+                        <h3 class="text-xl font-bold mb-6">عند تصميم أيقونات متجاوبة، ما أهم شيء يجب مراعاته؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(10, 'A', false)">
+                                A) أن تكون معقدة جدًا
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(10, 'B', false)">
+                                B) أن تفقد معناها عند تصغيرها
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(10, 'C', true)">
+                                C) أن تبقى مقروءة وواضحة على أحجام صغيرة
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" onclick="checkAnswer(10, 'D', false)">
+                                D) أن تكون صور فوتوغرافية
+                            </div>
+                        </div>
+                        <button class="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-10" onclick="showResults()">عرض النتائج</button>
+                    </div>
+                    
+                    <!-- Results -->
+                    <div class="question hidden" id="results">
+                        <h3 class="text-2xl font-bold mb-6 text-center">نتيجة الاختبار</h3>
+                        <div class="text-center mb-8">
+                            <div class="inline-block relative">
+                                <div class="w-48 h-48 rounded-full border-8 border-gray-200 flex items-center justify-center">
+                                    <span class="text-4xl font-bold" id="final-score">0/10</span>
+                                </div>
+                                <div class="absolute top-0 right-0 w-48 h-48 rounded-full border-8 border-transparent border-t-indigo-600 border-r-indigo-600 transform -rotate-45" id="score-circle"></div>
+                            </div>
+                        </div>
+                        <div class="text-center mb-8">
+                            <p class="text-xl mb-4" id="result-message">رسالة النتيجة</p>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium" onclick="restartQuiz()">إعادة الاختبار</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Topics Section -->
+    <section class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">عناوين رئيسية للبحث أكثر</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">لو عايز تغوص في الموضوع</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up">
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">أساسيات نظرية اللون وتطبيقها في UI</h3>
+                    <p class="text-gray-600 text-sm">فهم سيكولوجية الألوان وكيفية تطبيقها في واجهات المستخدم</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">مبادئ الـ Visual Hierarchy</h3>
+                    <p class="text-gray-600 text-sm">كيفية تنظيم العناصر البصرية لخلق تسلسل واضح</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">تصميم أيقونات فعّال: من الفكرة للـ SVG</h3>
+                    <p class="text-gray-600 text-sm">خطوات تصميم أيقونات احترافية قابلة للاستخدام في المشاريع</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">Lottie وBodymovin: إنشاء أنيميشن خفيفة</h3>
+                    <p class="text-gray-600 text-sm">كيفية تصميم وتصدير أنيميشن للتطبيقات والويب</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">تحسين صور الويب: تقنيات الضغط وWebP</h3>
+                    <p class="text-gray-600 text-sm">طرق تحسين أداء الموقع من خلال تحسين الصور</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">الوصولية البصرية: تباين الألوان والنص البديل</h3>
+                    <p class="text-gray-600 text-sm">ضمان وصول التصميم لجميع المستخدمين بمن فيهم ذوو الاحتياجات الخاصة</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">فيكتور مقابل ريسترايز: حالات استخدام عملية</h3>
+                    <p class="text-gray-600 text-sm">متى تستخدم كل نوع من الصور في مشاريعك</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">أفضل ممارسات استخدام الصور في التصميم</h3>
+                    <p class="text-gray-600 text-sm">كيفية اختيار واستخدام الصور بفعالية في التصميم الرقمي والطباعي</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">أدوات تحرير الصور المتقدمة</h3>
+                    <p class="text-gray-600 text-sm">مقارنة بين Photoshop و Affinity و GIMP</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">تحجيم وتصدير الأصول للـ iOS والـ Android</h3>
+                    <p class="text-gray-600 text-sm">متطلبات dpi وscale للمنصات المختلفة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Page Button -->
+    <div class="text-center py-12 bg-white">
+        <a href="./w3.html" class="inline-flex items-center bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition">
+            التالي
+            <i class="fas fa-arrow-left mr-2"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-indigo-600 font-bold text-xl mr-3">
+                            S
+                        </div>
+                        <h3 class="text-xl font-bold">Ahmed Tawheed</h3>
+                    </div>
+                    <p class="mt-2 text-gray-400">دورة العناصر البصرية وأنواعها</p>
+                </div>
+                
+                <div class="flex space-x-6 space-x-reverse">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-linkedin-in text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2025 جميع الحقوق محفوظة. تصميم وتطوير: Ahmed Tawheed</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Button -->
+    <div class="floating-button" id="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Scroll to Top Button
+        const scrollToTopButton = document.getElementById('scroll-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopButton.style.display = 'flex';
+            } else {
+                scrollToTopButton.style.display = 'none';
+            }
+        });
+        
+        scrollToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Quiz Functionality
+        let currentQuestion = 1;
+        let score = 0;
+        const totalQuestions = 10;
+
+        function checkAnswer(questionNum, selectedOption, isCorrect) {
+            const options = document.querySelectorAll(`#question-${questionNum} .quiz-option`);
+            const nextButton = document.getElementById(`next-${questionNum}`);
+            
+            // Disable all options
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            // Mark selected option
+            const selectedOptionElement = Array.from(options).find(option => 
+                option.textContent.trim().startsWith(selectedOption)
+            );
+            
+            if (isCorrect) {
+                selectedOptionElement.classList.add('correct');
+                score++;
+                document.getElementById('score').textContent = score;
+            } else {
+                selectedOptionElement.classList.add('incorrect');
+                
+                // Find and mark correct option
+                options.forEach(option => {
+                    if (questionNum === 1 && option.textContent.trim().startsWith('C')) {
+                        option.classList.add('correct');
+                    } else if (questionNum === 2 && option.textContent.trim().startsWith('B')) {
+                        option.classList.add('correct');
+                    } else if (questionNum === 3 && option.textContent.trim().startsWith('B')) {
+                        option.classList.add('correct');
+                    } else if (questionNum === 4 && option.textContent.trim().startsWith('B')) {
+                        option.classList.add('correct');
+                    } else if (questionNum === 5 && option.textContent.trim().startsWith('B')) {
+                        option.classList.add('correct');
+                    } else if (questionNum === 6 && option.textContent.trim().startsWith('D')) {
+                        option.classList.add('correct');
+                    } else if (questionNum === 7 && option.textContent.trim().startsWith('C')) {
+                        option.classList.add('correct');
+                    } else if (questionNum === 8 && option.textContent.trim().startsWith('B')) {
+                        option.classList.add('correct');
+                    } else if (questionNum === 9 && option.textContent.trim().startsWith('C')) {
+                        option.classList.add('correct');
+                    } else if (questionNum === 10 && option.textContent.trim().startsWith('C')) {
+                        option.classList.add('correct');
+                    }
+                });
+            }
+            
+            // Show next button
+            nextButton.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            document.getElementById(`question-${currentQuestion}`).classList.add('hidden');
+            currentQuestion++;
+            document.getElementById(`question-${currentQuestion}`).classList.remove('hidden');
+            document.getElementById('current-question').textContent = currentQuestion;
+            
+            // Update progress bar
+            const progress = (currentQuestion / totalQuestions) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+        }
+
+        function showResults() {
+            document.getElementById(`question-${currentQuestion}`).classList.add('hidden');
+            document.getElementById('results').classList.remove('hidden');
+            
+            // Update final score
+            document.getElementById('final-score').textContent = `${score}/${totalQuestions}`;
+            
+            // Update score circle
+            const percentage = (score / totalQuestions) * 100;
+            const circle = document.getElementById('score-circle');
+            const rotation = (percentage / 100) * 360;
+            circle.style.transform = `rotate(${rotation - 45}deg)`;
+            
+            // Update result message
+            let message = '';
+            if (score >= 9) {
+                message = 'ممتاز! لقد أتقنت أساسيات العناصر البصرية.';
+            } else if (score >= 7) {
+                message = 'جيد جدًا! لديك فهم قوي للعناصر البصرية.';
+            } else if (score >= 5) {
+                message = 'جيد! يمكنك تحسين معرفتك بالعناصر البصرية.';
+            } else {
+                message = 'تحتاج إلى المزيد من التعلم حول العناصر البصرية.';
+            }
+            document.getElementById('result-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 1;
+            score = 0;
+            document.getElementById('score').textContent = score;
+            document.getElementById('current-question').textContent = currentQuestion;
+            document.getElementById('progress').style.width = '10%';
+            
+            // Hide results and show first question
+            document.getElementById('results').classList.add('hidden');
+            document.getElementById('question-1').classList.remove('hidden');
+            
+            // Reset all questions
+            for (let i = 1; i <= totalQuestions; i++) {
+                const options = document.querySelectorAll(`#question-${i} .quiz-option`);
+                const nextButton = document.getElementById(`next-${i}`);
+                
+                options.forEach(option => {
+                    option.classList.remove('correct', 'incorrect');
+                    option.style.pointerEvents = 'auto';
+                });
+                
+                nextButton.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
